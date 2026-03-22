@@ -1,0 +1,217 @@
+---
+description: 使用 thesis-md2docx 工具将 Markdown 论文转换为格式化 Word 文档。当用户提供论文格式模板并要求转换时触发。
+alwaysApply: false
+---
+
+# thesis-md2docx 论文转换工具使用指南
+
+## 工具说明
+
+`thesis-md2docx` 是一个本地安装的 Python CLI 工具，将按数字前缀排序的 Markdown 章节文件转换为格式化的 Word 文档（.docx）。格式完全由 YAML 配置文件驱动。
+
+工具位置：`/Users/caiting/Obsidian/Obsidian_2026/M-毕设/Projects/thesis-md2docx/`
+虚拟环境：同目录下 `venv/`
+
+## 论文目录约定
+
+```
+paper/
+├── chapters/
+│   ├── 0-摘要.md
+│   ├── 1-第一章绪论.md
+│   ├── ...
+│   ├── 8-参考文献.md
+│   └── 9-致谢.md
+├── images/          (可选，存放章节引用的图片)
+└── format.yaml      (可选，用户自定义格式配置)
+```
+
+- 章节文件统一使用 `数字前缀-中文名.md` 命名
+- 图片通过 `![alt](../images/xxx.png)` 引用
+
+## 工作流程
+
+当用户要求将 Markdown 论文转为 Word 文档时，按以下步骤操作：
+
+### 第一步：获取格式要求
+
+用户会通过以下方式之一提供格式模板：
+- 学校的格式规范文档（Word/PDF/文本）
+- 口头描述格式要求
+- 直接提供已有的 format.yaml
+
+如果用户提供了格式规范文档，阅读并提取以下信息：
+- 页面尺寸和页边距
+- 各级标题的字体、字号、对齐方式、加粗、行距、段前段后间距
+- 正文字体、字号、首行缩进、行距、对齐方式
+- 表格样式（是否三线表）、表内文字格式
+- 图表题注格式
+- 参考文献条目格式
+- 页眉页脚内容和格式
+- 论文中英文题目
+
+### 第二步：生成 YAML 配置文件
+
+根据提取的格式要求，生成 `format.yaml`。只需要写与默认值不同的部分（深度合并机制会用默认值兜底）。
+
+常用中文字号与 pt 的对应关系：
+
+| 中文字号 | pt 值 | 常见用途 |
+|---------|-------|---------|
+| 初号 | 42 | |
+| 小初 | 36 | |
+| 一号 | 26 | |
+| 小一 | 24 | |
+| 二号 | 22 | |
+| 小二 | 18 | 论文题目 |
+| 三号 | 16 | |
+| 小三 | 15 | 章标题 |
+| 四号 | 14 | 节标题 |
+| 小四 | 12 | 正文 |
+| 五号 | 10.5 | 表格、页眉页脚 |
+| 小五 | 9 | |
+
+完整 YAML 配置 schema：
+
+```yaml
+page:
+  width_mm: 210                   # 页面宽度（A4）
+  height_mm: 297                  # 页面高度（A4）
+  margins:
+    top_mm: 30                    # 上边距
+    bottom_mm: 25                 # 下边距
+    left_mm: 30                   # 左边距
+    right_mm: 20                  # 右边距
+
+thesis:
+  title_cn: ""                    # 中文论文题目
+  title_en: ""                    # 英文论文题目
+  header_text: ""                 # 页眉文字
+
+chapters_dir: chapters            # 章节目录名
+
+styles:
+  thesis_title_cn:                # 中文题目样式
+    font_cn: 黑体
+    font_en: Times New Roman
+    size_pt: 18
+    bold: false
+    align: center                 # center / left / right / justify
+    line_spacing: 1.5
+
+  thesis_title_en:                # 英文题目样式
+    font_cn: Times New Roman
+    font_en: Times New Roman
+    size_pt: 18
+    bold: false
+    align: center
+    line_spacing: 1.5
+
+  heading1:                       # 一级标题
+    font_cn: 黑体
+    font_en: Times New Roman
+    size_pt: 15
+    bold: true
+    align: center
+    line_spacing: 1.5
+    space_before_pt: 22           # 段前间距
+    space_after_pt: 0             # 段后间距
+
+  heading2:                       # 二级标题
+    font_cn: 黑体
+    font_en: Times New Roman
+    size_pt: 14
+    bold: true
+    align: left
+    line_spacing: 1.5
+    space_before_pt: 0
+    space_after_pt: 0
+
+  heading3:                       # 三级标题
+    font_cn: 黑体
+    font_en: Times New Roman
+    size_pt: 12
+    bold: true
+    align: left
+    line_spacing: 1.5
+    space_before_pt: 0
+    space_after_pt: 0
+
+  body:                           # 正文
+    font_cn: 宋体
+    font_en: Times New Roman
+    size_pt: 12
+    align: justify
+    first_line_indent_pt: 24      # 首行缩进（24pt ≈ 2个汉字）
+    line_spacing: 1.5
+
+  keywords:                       # 关键词行
+    label_font_cn: 黑体           # "关键词："标签
+    content_font_cn: 宋体         # 关键词内容
+    font_en: Times New Roman
+    size_pt: 12
+    align: justify
+
+  caption:                        # 图/表题注
+    font_cn: 宋体
+    font_en: Times New Roman
+    size_pt: 12
+    bold: false
+    align: center
+
+  table_cell:                     # 表格单元格
+    font_cn: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    align: center
+    line_spacing: 1.15
+
+  code_block:                     # 代码块
+    font: Times New Roman
+    size_pt: 10.5
+    line_spacing: 1.15
+    background_color: "F5F5F5"
+
+  reference_item:                 # 参考文献条目
+    font_cn: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    line_spacing: 1.5
+
+  header:                         # 页眉
+    font_cn: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    align: center
+
+  footer:                         # 页脚
+    font_cn: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    align: center
+
+features:
+  citation_superscript: true      # [N] 引用转上标
+  citation_crossref: true         # 引用点击跳转
+  three_line_table: true          # 三线表样式
+  thesis_title_before_abstract: true
+  header_footer: true
+  section_break: true             # 章节间分节符
+```
+
+### 第三步：执行转换
+
+将 format.yaml 保存到论文目录下，然后执行：
+
+```bash
+cd /Users/caiting/Obsidian/Obsidian_2026/M-毕设/Projects/thesis-md2docx
+source venv/bin/activate
+thesis-md2docx /path/to/paper --config /path/to/paper/format.yaml -o /path/to/paper/论文正文.docx
+```
+
+## 注意事项
+
+- 配置文件支持深度合并：只需写需要覆盖默认值的字段
+- Markdown 中的 `**关键词：**` 加粗标记会被保留到 Word 输出
+- 参考文献章节中的 `[N]` 不会被转为上标
+- 图片需放在 `images/` 目录，章节中用 `../images/xxx.png` 引用

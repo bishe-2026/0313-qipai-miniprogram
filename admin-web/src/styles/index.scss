@@ -1,0 +1,75 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #dcdfe6;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f5f7fa;
+}
+
+// 页面容器
+.page-container {
+  padding: 20px;
+  background: #f5f7fa;
+  min-height: calc(100vh - 60px);
+}
+
+// 卡片样式
+.card-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+}
+
+// 搜索栏
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+// 表格操作按钮
+.table-operations {
+  display: flex;
+  gap: 8px;
+}
+
+// 状态标签
+.status-tag {
+  &.available {
+    --el-tag-bg-color: #e1f3d8;
+    --el-tag-text-color: #67c23a;
+  }
+  &.in_use, &.in_progress {
+    --el-tag-bg-color: #fdf6ec;
+    --el-tag-text-color: #e6a23c;
+  }
+  &.reserved {
+    --el-tag-bg-color: #ecf5ff;
+    --el-tag-text-color: #409eff;
+  }
+  &.maintenance, &.cancelled {
+    --el-tag-bg-color: #fef0f0;
+    --el-tag-text-color: #f56c6c;
+  }
+}

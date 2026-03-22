@@ -1,0 +1,1 @@
+"use strict";const e=require("./request.js");exports.cancelReservation=function(t){return e.del(`/reservations/${t}`)},exports.createReservation=function(t){return e.post("/reservations",t)},exports.getBookedSlots=function(t,r){return e.get(`/reservations/public/room/${t}/slots`,{date:r})},exports.getMyReservations=function(){return e.get("/reservations/my")};

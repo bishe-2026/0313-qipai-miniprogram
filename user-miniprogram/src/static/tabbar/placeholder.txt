@@ -1,0 +1,12 @@
+请在此目录添加以下 tabbar 图标文件（PNG 格式，建议尺寸 81x81）：
+
+- home.png          首页图标（未选中）
+- home-active.png   首页图标（选中）
+- reservation.png   预约图标（未选中）
+- reservation-active.png 预约图标（选中）
+- order.png         订单图标（未选中）
+- order-active.png  订单图标（选中）
+- my.png            我的图标（未选中）
+- my-active.png     我的图标（选中）
+
+可以从 iconfont 等图标库下载，或使用 emoji 转换为图片。

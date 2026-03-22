@@ -1,0 +1,1 @@
+import{r as t}from"./_plugin-vue_export-helper-CZsIuLX2.js";function n(e){return t.get("/reservations",{params:e})}function a(e){return t.put(`/reservations/${e}/confirm`)}function u(e,r){return t.put(`/reservations/${e}/status`,null,{params:{status:r}})}function o(e){return t.get("/reservations/schedule",{params:{date:e}})}export{o as a,a as c,n as g,u};
